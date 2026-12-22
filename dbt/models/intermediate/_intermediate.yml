@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_hospital_price_index
+    description: Weighted average hospitals paid
+    columns:
+      - name: ccn
+        tests:
+          - unique
+          - not_null
+      - name: price_index
+        tests:
+          - not_null

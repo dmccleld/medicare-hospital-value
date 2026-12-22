@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: cms
+    schema: raw
+    description: >
+      CMS public data (retrieved 2026-12-21), downloaded by ingest/download.sh and loaded by
+      ingest/load_cms.py. Every column is text; "Not Available" and similar markers mean null.
+      Hospitals join on the 6-character CMS Certification Number (CCN): facility_id in the
+      Provider Data Catalog files, rndrng_prvdr_ccn in the Medicare inpatient files.
+    tables:
+      - name: hospital_general_info
+        description: One row per hospital. Type, ownership, emergency services, and the 1-5 overall star rating with its group measure counts.
+        columns:
+          - name: facility_id
+            description: CCN, the hospital key.
+      - name: inpatient_by_provider_drg_2024
+        description: >
+          Medicare inpatient stays in 2024, one row per hospital x DRG (diagnosis group), DRGs with 11+ discharges only.
+          Avg_Submtd_Cvrd_Chrg = list price billed; Avg_Tot_Pymt_Amt = everything actually paid (Medicare + patient + other);
+          Avg_Mdcr_Pymt_Amt = Medicare's share. The gap between charges and payments is the "chargemaster markup."
+        columns:
+          - name: rndrng_prvdr_ccn
+            description: CCN, joins to hospital_general_info.facility_id. Watch for lost leading zeros.
+      - name: inpatient_by_provider_2024
+        description: Medicare inpatient totals per hospital for 2024, plus patient demographics and chronic-condition mix (useful for risk context).
+      - name: mspb_hospital
+        description: Medicare Spending Per Beneficiary. Score = hospital episode spending / national median (1.0 = average; below 1 is cheaper).
+      - name: hrrp_readmissions
+        description: Hospital Readmissions Reduction Program, FY2026. Excess readmission ratio per condition (AMI, HF, pneumonia, COPD, CABG, hip/knee).
+      - name: complications_deaths
+        description: Long format, one row per hospital x measure. 30-day mortality and complication rates, with compared-to-national labels.
+      - name: unplanned_visits
+        description: Long format, one row per hospital x measure. Readmission and return-visit rates.
+      - name: timely_effective_care
+        description: Long format, one row per hospital x measure. Process-of-care measures (ED wait times, sepsis bundle, etc.). Scores mix numbers and text.
+      - name: hcahps_hospital
+        description: Long format patient-experience survey (HCAHPS). Many rows per hospital; star ratings live in rows whose measure id ends in STAR_RATING.

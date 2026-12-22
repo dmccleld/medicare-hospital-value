@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_hospitals                       # your model's name
+    description: One row per hospital, typed and renamed from hospital_general_info.
+    columns:
+      - name: ccn                   # the key column
+        tests:
+          - unique
+          - not_null
+      - name: overall_star_rating
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false          # numbers, not text
+  - name: stg_drg_prices
+    description: One row per hospital x DRG, Medicare inpatient 2024.
+    tests:
+      - unique:
+          column_name: "ccn || '-' || drg_code"
+    columns:
+      - name: ccn
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_hospitals')
+              field: ccn
+              config:
+                severity: warn

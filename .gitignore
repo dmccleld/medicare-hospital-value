@@ -1,0 +1,10 @@
+data/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/profiles.yml
+.venv/
+__pycache__/
+.env
+*.env
+.user.yml

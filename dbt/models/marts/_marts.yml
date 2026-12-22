@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_drg_markup
+    description: Hospital x DRG with billed charges vs. actual payments (markup ratio).
+    tests:
+      - unique:
+          column_name: "ccn || '-' || drg_code"
+    columns:
+      - name: markup_ratio
+        tests:
+          - not_null
+  - name: fct_hospital_value
+    description: The value to rating provided by a hospital
+    columns:
+      - name: ccn
+        tests:
+          - unique
+          - not_null
+      - name: value_segment
+        tests:
+          - accepted_values:
+              values: ['Insufficient data', 'High value', 'Premium', 'Budget', 'Poor value']

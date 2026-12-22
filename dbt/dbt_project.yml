@@ -1,0 +1,19 @@
+name: cms_hospitals
+version: "1.0.0"
+profile: cms_hospitals
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  cms_hospitals:
+    staging:
+      +schema: staging        # analytics_staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate   # analytics_intermediate
+      +materialized: view
+    marts:
+      +schema: marts          # analytics_marts
+      +materialized: table
