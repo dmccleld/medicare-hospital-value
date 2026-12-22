@@ -1,0 +1,113 @@
+/// One row per hospital x DRG comparing what the hospital billed to what was actually paid. Left-joined to hospitals so pricing rows survive even when the hospital lacks a quality record.
+table 'analytics_marts fct_drg_markup'
+	lineageTag: 2b5f6903-aa28-491c-a3af-6fc3fc18e6a8
+
+	/// CMS Certification Number: the 6-character ID CMS assigns each hospital.
+	/// Stored as text so leading zeros are kept. The join key between hospitals and DRG prices.
+	column ccn
+		dataType: string
+		lineageTag: 570b4867-d4a8-4bfd-a9e7-fa357147eeb3
+		summarizeBy: none
+		sourceColumn: ccn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Facility name; null for hospitals missing from Hospital General Info.
+	column hospital_name
+		dataType: string
+		lineageTag: fe6c79c9-9610-4bfa-b66e-0892a5d55253
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Two-letter state abbreviation.
+	column state
+		dataType: string
+		lineageTag: a90b3314-8a02-4d78-9098-f43ba37ba860
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CMS overall star rating, 1 to 5. Null where CMS reports "Not Available" (too few measures to rate).
+	column overall_star_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 8086521d-d3be-4a0f-9480-7a38ce55f301
+		summarizeBy: sum
+		sourceColumn: overall_star_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Three-digit MS-DRG (Medicare Severity Diagnosis Related Group) code: the diagnosis group Medicare pays a stay under.
+	/// Stored as text.
+	column drg_code
+		dataType: string
+		lineageTag: 434addc6-8fc6-4661-a053-b64100200b6d
+		summarizeBy: none
+		sourceColumn: drg_code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Human-readable description of the DRG.
+	column drg_description
+		dataType: string
+		lineageTag: 18698c43-1de1-4bc1-976d-b99e49e842d2
+		summarizeBy: none
+		sourceColumn: drg_description
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Medicare inpatient discharges for this hospital and DRG in 2024.
+	column discharges
+		dataType: int64
+		formatString: 0
+		lineageTag: 41578b49-d5f5-41f6-9691-1ec1657d5aac
+		summarizeBy: sum
+		sourceColumn: discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Average billed (chargemaster) amount.
+	column avg_charge
+		dataType: double
+		lineageTag: 4345e4fb-c031-45a8-bb67-75561b278254
+		summarizeBy: sum
+		sourceColumn: avg_charge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Average total actually paid, all payers.
+	column avg_total_payment
+		dataType: double
+		lineageTag: ed1a2505-b274-4bd0-ae88-46e2cd1d35e9
+		summarizeBy: sum
+		sourceColumn: avg_total_payment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// avg_charge / avg_total_payment, rounded to 2 places. 4.0 means the hospital billed four times what it was paid. Median across all rows is about 4.5; Maryland's all-payer rate setting pushes many of its rows below 1.
+	column markup_ratio
+		dataType: double
+		lineageTag: 1189e7ca-8807-4c32-a822-b2e976b8c656
+		summarizeBy: sum
+		sourceColumn: markup_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'analytics_marts fct_drg_markup' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.50.53:5433", "cms_hospitals"),
+				    analytics_marts_fct_drg_markup = Source{[Schema="analytics_marts",Item="fct_drg_markup"]}[Data]
+				in
+				    analytics_marts_fct_drg_markup
+

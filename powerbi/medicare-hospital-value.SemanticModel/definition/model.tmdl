@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["analytics_marts fct_drg_markup","analytics_marts fct_hospital_value"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'analytics_marts fct_drg_markup'
+ref table 'analytics_marts fct_hospital_value'
+
+ref cultureInfo en-US
+

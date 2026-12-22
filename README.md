@@ -45,6 +45,8 @@ flowchart LR
 
 **Documentation:** every model and column has a description, with shared definitions (CCN, price index, star rating) kept as reusable doc blocks in [`dbt/models/_docs.md`](dbt/models/_docs.md). `persist_docs` writes them to Postgres as table and column comments, so BI tools show them too. The browsable site is [`docs/index.html`](docs/index.html), served by GitHub Pages and rebuilt with `dbt docs generate --static`.
 
+Power BI's PostgreSQL connector ignores database comments, so [`powerbi/sync_descriptions.py`](powerbi/sync_descriptions.py) copies the descriptions from dbt's `manifest.json` into the semantic model's TMDL files. Tables are matched by their source view and columns by `sourceColumn`, so the link survives renames in Power BI.
+
 ## Method: a case-mix-adjusted price index
 
 Comparing raw average payments is misleading. A cardiac-surgery center will always look more expensive than a community hospital that mostly treats pneumonia. So each hospital is compared with the national average **for the same DRGs**:
@@ -119,6 +121,8 @@ python ingest/load_cms.py data/raw/latest     # creates database cms_hospitals, 
 cp dbt/profiles.example.yml ~/.dbt/profiles.yml
 cd dbt && dbt build                           # 5 models, 14 tests
 ```
+
+The Power BI report is saved as a Power BI Project in [`powerbi/`](powerbi/). Open `medicare-hospital-value.pbip` in Power BI Desktop and point the PostgreSQL source at your server. After changing dbt descriptions, close Desktop, then run `dbt docs generate` and `python3 powerbi/sync_descriptions.py`.
 
 The source URLs are in [`ingest/urls.txt`](ingest/urls.txt). CMS replaces files on each refresh, so newer downloads may need updated links.
 

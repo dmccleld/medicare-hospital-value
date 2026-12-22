@@ -1,0 +1,123 @@
+/// One row per hospital: price (case-mix-adjusted price index) against quality (CMS star rating), segmented into a 2x2 value grid. The table behind the "does quality cost more?" question.
+table 'analytics_marts fct_hospital_value'
+	lineageTag: 29f731c2-addd-4296-b430-99ce8b8e767d
+
+	/// CMS Certification Number: the 6-character ID CMS assigns each hospital.
+	/// Stored as text so leading zeros are kept. The join key between hospitals and DRG prices.
+	column ccn
+		dataType: string
+		lineageTag: 96d74f6c-159b-431e-8a4b-b83b4c867ed7
+		summarizeBy: none
+		sourceColumn: ccn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Facility name; null for hospitals missing from Hospital General Info.
+	column hospital_name
+		dataType: string
+		lineageTag: 26068a25-15e5-4ffa-8748-0d0197e40fd1
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// City where the hospital is located.
+	column city
+		dataType: string
+		lineageTag: 43fcdde8-15b7-46b3-ab2d-f4361dab8218
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Two-letter state abbreviation.
+	column state
+		dataType: string
+		lineageTag: 80875ad7-3a98-42e3-be4d-67f399e0dced
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ownership type, such as non-profit, proprietary (for-profit) or government.
+	column hospital_ownership
+		dataType: string
+		lineageTag: 31984717-f77f-4977-beac-ab740b3e58ff
+		summarizeBy: none
+		sourceColumn: hospital_ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CMS overall star rating, 1 to 5. Null where CMS reports "Not Available" (too few measures to rate).
+	column overall_star_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ac7d4ab-3c21-462f-9bca-fe95c8827063
+		summarizeBy: none
+		sourceColumn: overall_star_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of distinct DRGs behind the price index.
+	column drg_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b524c4ab-f517-4c0e-8854-cf9bd030b756
+		summarizeBy: none
+		sourceColumn: drg_count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Medicare inpatient discharges behind the price index.
+	column total_discharges
+		dataType: int64
+		formatString: 0
+		lineageTag: 30740d76-2b72-461e-8d74-1bf783d42bac
+		summarizeBy: none
+		sourceColumn: total_discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	/// What Medicare actually paid this hospital, relative to what the same mix of DRGs costs nationally.
+	/// Sum of (hospital avg total payment x discharges) / sum of (national avg payment for that DRG x discharges).
+	/// 1.00 = national average; 0.90 = 10% cheaper; 1.15 = 15% more expensive. Weighting by the hospital's own
+	/// case mix means a hospital is not penalized for treating expensive conditions.
+	column price_index
+		dataType: double
+		lineageTag: 55c125f7-a0bb-475f-b20a-7626d04f3187
+		summarizeBy: none
+		sourceColumn: price_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// True when the hospital has at least 100 Medicare discharges across its reported DRGs.
+	/// Below that, the price index is too noisy to segment on.
+	column is_reliable_volume
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ae353fea-ffe4-420b-9b37-c20a65b8ac42
+		summarizeBy: none
+		sourceColumn: is_reliable_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	/// High value = 4-5 stars and price index below 1. Premium = 4-5 stars, at or above 1. Budget = 1-3 stars, below 1. Poor value = 1-3 stars, at or above 1. Insufficient data = no star rating or under 100 discharges.
+	column value_segment
+		dataType: string
+		lineageTag: a4bd3143-ae92-41a9-af20-f87775d4c716
+		summarizeBy: none
+		sourceColumn: value_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'analytics_marts fct_hospital_value' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.50.53:5433", "cms_hospitals"),
+				    analytics_marts_fct_hospital_value = Source{[Schema="analytics_marts",Item="fct_hospital_value"]}[Data]
+				in
+				    analytics_marts_fct_hospital_value
+

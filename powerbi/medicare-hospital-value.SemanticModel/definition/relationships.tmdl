@@ -1,0 +1,4 @@
+relationship 44979dc9-280b-e0f9-4242-1956bf5b1719
+	fromColumn: 'analytics_marts fct_drg_markup'.ccn
+	toColumn: 'analytics_marts fct_hospital_value'.ccn
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f492ee35a7e6607c9514",
+  "position": {
+    "x": 10.041882035671236,
+    "y": 0,
+    "z": 0,
+    "height": 1079.5023188346579,
+    "width": 1910.4680572864527,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true
+  }
+}
