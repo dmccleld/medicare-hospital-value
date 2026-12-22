@@ -2,22 +2,73 @@ version: 2
 
 models:
   - name: fct_drg_markup
-    description: Hospital x DRG with billed charges vs. actual payments (markup ratio).
+    description: >
+      One row per hospital x DRG comparing what the hospital billed to what was actually paid.
+      Left-joined to hospitals so pricing rows survive even when the hospital lacks a quality record.
     tests:
       - unique:
-          column_name: "ccn || '-' || drg_code"
-    columns:
-      - name: markup_ratio
-        tests:
-          - not_null
-  - name: fct_hospital_value
-    description: The value to rating provided by a hospital
+          arguments:
+            column_name: "ccn || '-' || drg_code"
     columns:
       - name: ccn
+        description: "{{ doc('ccn') }}"
+      - name: hospital_name
+        description: Facility name; null for hospitals missing from Hospital General Info.
+      - name: state
+        description: Two-letter state abbreviation.
+      - name: overall_star_rating
+        description: "{{ doc('overall_star_rating') }}"
+      - name: drg_code
+        description: "{{ doc('drg_code') }}"
+      - name: drg_description
+        description: Human-readable description of the DRG.
+      - name: discharges
+        description: Medicare inpatient discharges for this hospital and DRG in 2024.
+      - name: avg_charge
+        description: Average billed (chargemaster) amount.
+      - name: avg_total_payment
+        description: Average total actually paid, all payers.
+      - name: markup_ratio
+        description: >
+          avg_charge / avg_total_payment, rounded to 2 places. 4.0 means the hospital billed four times what it was paid.
+          Median across all rows is about 4.5; Maryland's all-payer rate setting pushes many of its rows below 1.
+        tests:
+          - not_null
+
+  - name: fct_hospital_value
+    description: >
+      One row per hospital: price (case-mix-adjusted price index) against quality (CMS star rating),
+      segmented into a 2x2 value grid. The table behind the "does quality cost more?" question.
+    columns:
+      - name: ccn
+        description: "{{ doc('ccn') }}"
         tests:
           - unique
           - not_null
+      - name: hospital_name
+        description: Facility name; null for hospitals missing from Hospital General Info.
+      - name: city
+        description: City where the hospital is located.
+      - name: state
+        description: Two-letter state abbreviation.
+      - name: hospital_ownership
+        description: Ownership type, such as non-profit, proprietary (for-profit) or government.
+      - name: overall_star_rating
+        description: "{{ doc('overall_star_rating') }}"
+      - name: drg_count
+        description: Number of distinct DRGs behind the price index.
+      - name: total_discharges
+        description: Medicare inpatient discharges behind the price index.
+      - name: price_index
+        description: "{{ doc('price_index') }}"
+      - name: is_reliable_volume
+        description: "{{ doc('is_reliable_volume') }}"
       - name: value_segment
+        description: >
+          High value = 4-5 stars and price index below 1. Premium = 4-5 stars, at or above 1.
+          Budget = 1-3 stars, below 1. Poor value = 1-3 stars, at or above 1.
+          Insufficient data = no star rating or under 100 discharges.
         tests:
           - accepted_values:
-              values: ['Insufficient data', 'High value', 'Premium', 'Budget', 'Poor value']
+              arguments:
+                values: ['Insufficient data', 'High value', 'Premium', 'Budget', 'Poor value']

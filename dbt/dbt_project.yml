@@ -8,6 +8,9 @@ macro-paths: ["macros"]
 
 models:
   cms_hospitals:
+    +persist_docs:          # write descriptions to Postgres comments, so Metabase shows them
+      relation: true
+      columns: true
     staging:
       +schema: staging        # analytics_staging
       +materialized: view

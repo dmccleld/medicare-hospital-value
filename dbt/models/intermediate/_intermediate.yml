@@ -2,12 +2,20 @@ version: 2
 
 models:
   - name: int_hospital_price_index
-    description: Weighted average hospitals paid
+    description: >
+      One row per hospital: its case-mix-adjusted price index. Benchmarks each hospital x DRG row against the
+      discharge-weighted national average payment for that DRG, then rolls up to the hospital.
     columns:
       - name: ccn
+        description: "{{ doc('ccn') }}"
         tests:
           - unique
           - not_null
+      - name: drg_count
+        description: Number of distinct DRGs the hospital reported (each with 11+ discharges).
+      - name: total_discharges
+        description: Medicare inpatient discharges summed across those DRGs.
       - name: price_index
+        description: "{{ doc('price_index') }}"
         tests:
           - not_null
