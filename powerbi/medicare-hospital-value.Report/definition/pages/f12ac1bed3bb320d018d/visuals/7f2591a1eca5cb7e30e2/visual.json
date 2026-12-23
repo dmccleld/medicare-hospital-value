@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7f2591a1eca5cb7e30e2",
+  "position": {
+    "x": 774.225352112676,
+    "y": 657.265625,
+    "z": 1000,
+    "height": 58.734375,
+    "width": 420.77464788732397
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "X axis capped at 3.0; 6 hospitals above, all large public safety-net systems.",
+                    "textStyle": {
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "3e5a52880885ed6089eb"
+}

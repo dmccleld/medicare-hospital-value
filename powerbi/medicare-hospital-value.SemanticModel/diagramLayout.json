@@ -11,10 +11,22 @@
         {
           "location": {
             "x": 568,
-            "y": 19
+            "y": 59.5
           },
-          "nodeIndex": "analytics_marts fct_drg_markup",
-          "nodeLineageTag": "2b5f6903-aa28-491c-a3af-6fc3fc18e6a8",
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "be3f233a-78ad-4f84-82cb-5751982efce8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 28.5
+          },
+          "nodeIndex": "DRG markup",
           "size": {
             "height": 300,
             "width": 234
@@ -24,10 +36,9 @@
         {
           "location": {
             "x": 852,
-            "y": 19
+            "y": 28.5
           },
-          "nodeIndex": "analytics_marts fct_hospital_value",
-          "nodeLineageTag": "29f731c2-addd-4296-b430-99ce8b8e767d",
+          "nodeIndex": "Hospital value",
           "size": {
             "height": 300,
             "width": 234

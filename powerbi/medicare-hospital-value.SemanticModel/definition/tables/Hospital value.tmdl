@@ -1,5 +1,5 @@
 /// One row per hospital: price (case-mix-adjusted price index) against quality (CMS star rating), segmented into a 2x2 value grid. The table behind the "does quality cost more?" question.
-table 'analytics_marts fct_hospital_value'
+table 'Hospital value'
 	lineageTag: 29f731c2-addd-4296-b430-99ce8b8e767d
 
 	/// CMS Certification Number: the 6-character ID CMS assigns each hospital.
@@ -112,7 +112,7 @@ table 'analytics_marts fct_hospital_value'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'analytics_marts fct_hospital_value' = m
+	partition 'Hospital value' = m
 		mode: import
 		source =
 				let
@@ -120,4 +120,6 @@ table 'analytics_marts fct_hospital_value'
 				    analytics_marts_fct_hospital_value = Source{[Schema="analytics_marts",Item="fct_hospital_value"]}[Data]
 				in
 				    analytics_marts_fct_hospital_value
+
+	changedProperty = Name
 

@@ -9,12 +9,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["analytics_marts fct_drg_markup","analytics_marts fct_hospital_value"]
+annotation PBI_QueryOrder = ["DRG markup","Hospital value"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
-ref table 'analytics_marts fct_drg_markup'
-ref table 'analytics_marts fct_hospital_value'
+ref table 'DRG markup'
+ref table 'Hospital value'
+ref table _Measures
 
 ref cultureInfo en-US
 

@@ -1,0 +1,57 @@
+/// Holds the model's explicit measures. Contains no data.
+table _Measures
+	lineageTag: be3f233a-78ad-4f84-82cb-5751982efce8
+
+	/// Distinct hospitals (CCN) in fct_hospital_value, including those with insufficient data.
+	measure Hospitals = COUNTROWS ( 'Hospital Value' )
+		formatString: #,0
+		lineageTag: 58f9b7e7-8e7d-4c6f-82b2-7b7ab8c04ce2
+
+	/// Median case-mix-adjusted price index across hospitals. 1.00 = national average. Does not include low-volume hospitals.
+	measure 'Median Price Index' =
+			
+			CALCULATE (
+			    MEDIAN ( 'Hospital value'[price_index] ),
+			    'Hospital value'[is_reliable_volume] = TRUE ()
+			)
+		formatString: 0.00
+		lineageTag: 54618338-5761-469b-8d61-e722c6e3392a
+
+	/// Median markup ratio across hospital x DRG rows. Not weighted by discharges.
+	measure 'Weighted Markup' = ```
+			
+			 VAR billed = SUMX('DRG markup', 'DRG markup'[avg_charge]*'DRG markup'[discharges])
+			 VAR paid = SUMX('DRG markup','DRG markup'[avg_total_payment]*'DRG markup'[discharges])
+			 RETURN
+			 DIVIDE(billed, paid)
+			```
+		formatString: 0.00"x"
+		lineageTag: d6c919ce-9f4e-4961-a353-6189f504c0d8
+
+	/// Share of segmented hospitals (excluding Insufficient data) that are High value: 4-5 stars and price index below 1.
+	measure '% High Value' =
+			VAR HighValue =
+			    CALCULATE (
+			        [Hospitals],
+			        KEEPFILTERS ( 'Hospital value'[value_segment] = "High value" )
+			    )
+			VAR Segmented =
+			    CALCULATE (
+			        [Hospitals],
+			        KEEPFILTERS ( 'Hospital value'[value_segment] <> "Insufficient data" )
+			    )
+			RETURN
+			    DIVIDE ( HighValue, Segmented )
+		formatString: 0.0%
+		lineageTag: 084febbf-f722-4913-b967-f088b26e4057
+
+	column Placeholder
+		isHidden
+		lineageTag: 906c02f5-0b01-4ad5-8320-5826c623bbf1
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+

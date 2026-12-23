@@ -1,5 +1,5 @@
 /// One row per hospital x DRG comparing what the hospital billed to what was actually paid. Left-joined to hospitals so pricing rows survive even when the hospital lacks a quality record.
-table 'analytics_marts fct_drg_markup'
+table 'DRG markup'
 	lineageTag: 2b5f6903-aa28-491c-a3af-6fc3fc18e6a8
 
 	/// CMS Certification Number: the 6-character ID CMS assigns each hospital.
@@ -102,7 +102,7 @@ table 'analytics_marts fct_drg_markup'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition 'analytics_marts fct_drg_markup' = m
+	partition 'DRG markup' = m
 		mode: import
 		source =
 				let
@@ -110,4 +110,6 @@ table 'analytics_marts fct_drg_markup'
 				    analytics_marts_fct_drg_markup = Source{[Schema="analytics_marts",Item="fct_drg_markup"]}[Data]
 				in
 				    analytics_marts_fct_drg_markup
+
+	changedProperty = Name
 
