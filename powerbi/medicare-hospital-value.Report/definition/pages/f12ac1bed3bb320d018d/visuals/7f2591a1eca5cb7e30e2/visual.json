@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "7f2591a1eca5cb7e30e2",
   "position": {
-    "x": 774.225352112676,
-    "y": 657.265625,
+    "x": 799.69478748070787,
+    "y": 782.09245742092446,
     "z": 1000,
-    "height": 58.734375,
-    "width": 420.77464788732397
+    "height": 37.907542579075418,
+    "width": 434.06856707849232
   },
   "visual": {
     "visualType": "textbox",
@@ -18,7 +18,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "X axis capped at 3.0; 6 hospitals above, all large public safety-net systems.",
+                    "value": "X axis capped at 3.0; 6 hospitals above, all public safety-net systems.",
                     "textStyle": {
                       "fontStyle": "italic"
                     }

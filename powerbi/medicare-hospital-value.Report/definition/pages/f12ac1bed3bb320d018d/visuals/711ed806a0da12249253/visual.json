@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "711ed806a0da12249253",
+  "position": {
+    "x": 16,
+    "y": 76,
+    "z": 2001,
+    "height": 162,
+    "width": 1890,
+    "tabOrder": 1002
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Hospitals"
+                }
+              },
+              "queryRef": "_Measures.Hospitals",
+              "nativeQueryRef": "Hospitals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Price Index"
+                }
+              },
+              "queryRef": "_Measures.Median Price Index",
+              "nativeQueryRef": "Median Price Index"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Weighted Markup"
+                }
+              },
+              "queryRef": "_Measures.Weighted Markup",
+              "nativeQueryRef": "Weighted Markup"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% High Value"
+                }
+              },
+              "queryRef": "_Measures.% High Value",
+              "nativeQueryRef": "% High Value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Hospitals"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -14,10 +14,12 @@ table _Measures
 			    MEDIAN ( 'Hospital value'[price_index] ),
 			    'Hospital value'[is_reliable_volume] = TRUE ()
 			)
-		formatString: 0.00
+		formatString: 0.000
 		lineageTag: 54618338-5761-469b-8d61-e722c6e3392a
 
-	/// Median markup ratio across hospital x DRG rows. Not weighted by discharges.
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Total billed divided by total paid, weighted by discharges. 5.03 means $5.03 billed for every $1 paid.
 	measure 'Weighted Markup' = ```
 			
 			 VAR billed = SUMX('DRG markup', 'DRG markup'[avg_charge]*'DRG markup'[discharges])

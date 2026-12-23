@@ -3,10 +3,10 @@
   "name": "5b5c9bf6422ea87e7395",
   "position": {
     "x": 1262,
-    "y": 260,
+    "y": 250,
     "z": 2000,
-    "height": 716,
-    "width": 594,
+    "height": 818,
+    "width": 644,
     "tabOrder": 1001
   },
   "visual": {
@@ -207,6 +207,19 @@
                       "Value": "'#94A3B8'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
